@@ -1,0 +1,860 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Selamat Malam, Fatimah 🌙</title>
+  <meta name="description" content="Ucapan selamat malam romantis untuk Fatimah tercinta">
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Great+Vibes&family=Poppins:wght@300;400;500;600&display=swap');
+
+    *,
+    *::before,
+    *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      overflow: hidden;
+      width: 100vw;
+      height: 100vh;
+      background: linear-gradient(180deg, #020111 0%, #06112a 30%, #0a1628 50%, #0d1f3c 70%, #040b1a 100%);
+      font-family: 'Poppins', sans-serif;
+      cursor: default;
+      user-select: none;
+    }
+
+    canvas#skyCanvas {
+      position: fixed;
+      top: 1;
+      left: 1;
+      width: 101%;
+      height: 101%;
+      z-index: 2;
+    }
+
+    canvas#lanyardCanvas {
+      position: fixed;
+      top: 1;
+      left: 1;
+      width: 101%;
+      height: 100%;
+      z-index: 10;
+      cursor: grab;
+    }
+
+    canvas#lanyardCanvas:active {
+      cursor: grabbing;
+    }
+
+    .greeting-container {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      z-index: 5;
+      text-align: center;
+      pointer-events: none;
+      max-width: 90vw;
+      width: 500px;
+    }
+
+    .greeting-scroll-wrapper {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .greeting-main {
+      font-family: 'Great Vibes', cursive;
+      font-size: clamp(2rem, 4.5vw, 3.5rem);
+      color: #e8e0f0;
+      text-shadow:
+        0 0 20px rgba(150, 180, 255, 0.5),
+        0 0 40px rgba(150, 180, 255, 0.3),
+        0 0 80px rgba(150, 180, 255, 0.15);
+      letter-spacing: 2px;
+      margin-bottom: 16px;
+      opacity: 0;
+      transform: translateY(40px);
+      animation: fadeSlideUp 2.5s ease-out 1s forwards;
+    }
+
+    .greeting-message {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: clamp(0.9rem, 2.2vw, 1.2rem);
+      color: rgba(210, 220, 245, 0.85);
+      text-shadow:
+        0 0 15px rgba(150, 180, 255, 0.3),
+        0 0 30px rgba(150, 180, 255, 0.15);
+      letter-spacing: 0.5px;
+      line-height: 1.8;
+      max-width: 440px;
+      opacity: 0;
+      transform: translateY(40px);
+      animation: fadeSlideUp 2.5s ease-out 2.5s forwards;
+    }
+
+    .greeting-emoji {
+      font-size: clamp(1.2rem, 2.5vw, 1.6rem);
+      margin-top: 14px;
+      display: block;
+      filter: drop-shadow(0 0 8px rgba(255, 200, 100, 0.4));
+      opacity: 0;
+      transform: translateY(40px);
+      animation: fadeSlideUp 2.5s ease-out 4s forwards;
+    }
+
+    @keyframes fadeSlideUp {
+      0% {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+
+      100% {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Ambient glow orbs */
+    .ambient-orb {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(80px);
+      opacity: 0.08;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .orb-1 {
+      width: 400px;
+      height: 400px;
+      background: radial-gradient(circle, #4a6cf7, transparent);
+      top: 10%;
+      left: 15%;
+      animation: orbFloat 12s ease-in-out infinite alternate;
+    }
+
+    .orb-2 {
+      width: 350px;
+      height: 350px;
+      background: radial-gradient(circle, #7b5ea7, transparent);
+      bottom: 20%;
+      right: 10%;
+      animation: orbFloat 15s ease-in-out infinite alternate-reverse;
+    }
+
+    .orb-3 {
+      width: 300px;
+      height: 300px;
+      background: radial-gradient(circle, #3a7bd5, transparent);
+      top: 50%;
+      left: 60%;
+      animation: orbFloat 18s ease-in-out infinite alternate;
+    }
+
+    @keyframes orbFloat {
+      0% {
+        transform: translate(0, 0) scale(1);
+      }
+
+      50% {
+        transform: translate(30px, -20px) scale(1.1);
+      }
+
+      100% {
+        transform: translate(-20px, 15px) scale(0.95);
+      }
+    }
+
+    /* Shooting star */
+    .shooting-star-layer {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 2;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .shooting-star {
+      position: absolute;
+      width: 120px;
+      height: 2px;
+      background: linear-gradient(90deg, rgba(255, 255, 255, 0.9), transparent);
+      border-radius: 2px;
+      opacity: 0;
+      filter: blur(0.5px);
+    }
+
+    .shooting-star::before {
+      content: '';
+      position: absolute;
+      right: 0;
+      top: -1px;
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background: #fff;
+      box-shadow: 0 0 6px 2px rgba(200, 220, 255, 0.8);
+    }
+
+    .ss-1 {
+      top: 15%;
+      left: -150px;
+      animation: shootingStar 6s ease-in 3s infinite;
+      transform: rotate(25deg);
+    }
+
+    .ss-2 {
+      top: 30%;
+      left: -150px;
+      animation: shootingStar 8s ease-in 9s infinite;
+      transform: rotate(35deg);
+    }
+
+    .ss-3 {
+      top: 8%;
+      right: 0;
+      left: auto;
+      animation: shootingStar 7s ease-in 15s infinite;
+      transform: rotate(20deg);
+    }
+
+    @keyframes shootingStar {
+      0% {
+        opacity: 0;
+        transform: translateX(0) rotate(25deg);
+      }
+
+      5% {
+        opacity: 1;
+      }
+
+      30% {
+        opacity: 1;
+      }
+
+      35% {
+        opacity: 0;
+        transform: translateX(calc(100vw + 200px)) rotate(25deg);
+      }
+
+      100% {
+        opacity: 0;
+      }
+    }
+
+    /* Hint text */
+    .hint {
+      position: fixed;
+      top: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.75rem;
+      color: rgba(180, 195, 230, 0.4);
+      z-index: 20;
+      letter-spacing: 1px;
+      opacity: 0;
+      animation: fadeSlideUp 2s ease-out 3.5s forwards;
+      pointer-events: none;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Ambient glows -->
+  <div class="ambient-orb orb-1"></div>
+  <div class="ambient-orb orb-2"></div>
+  <div class="ambient-orb orb-3"></div>
+
+  <!-- Shooting stars -->
+  <div class="shooting-star-layer">
+    <div class="shooting-star ss-1"></div>
+    <div class="shooting-star ss-2"></div>
+    <div class="shooting-star ss-3"></div>
+  </div>
+
+  <!-- Sky canvas: stars + birds -->
+  <canvas id="skyCanvas"></canvas>
+
+  <!-- Lanyard canvas -->
+  <canvas id="lanyardCanvas"></canvas>
+
+  <!-- Greeting text -->
+  <div class="greeting-container">
+    <div class="greeting-scroll-wrapper">
+      <div class="greeting-main">Selamat Malam, Fatimah 🌙</div>
+      <div class="greeting-message">
+        Terimakasih ya sayang, selamat bobo cewe aku yang paling cantik, paling manis ✨<br><br>
+        Good night, love you sayang 💕<br><br>
+        Mimpi Jakii yaa 🥰
+      </div>
+      <span class="greeting-emoji">🌙💤✨</span>
+    </div>
+  </div>
+
+
+  <script>
+    // ─── CONSTANTS ─────────────────────────────────────────────
+    const PI = Math.PI;
+    const TWO_PI = PI * 2;
+
+    // ─── SKY CANVAS (Stars + Birds) ───────────────────────────
+    const skyCanvas = document.getElementById('skyCanvas');
+    const skyCtx = skyCanvas.getContext('2d');
+
+    function resizeSky() {
+      skyCanvas.width = window.innerWidth;
+      skyCanvas.height = window.innerHeight;
+    }
+    resizeSky();
+
+    // --- Stars ---
+    class Star {
+      constructor() {
+        this.reset();
+      }
+      reset() {
+        this.x = Math.random() * skyCanvas.width;
+        this.y = Math.random() * skyCanvas.height;
+        const sizeClass = Math.random();
+        if (sizeClass < 0.6) {
+          this.radius = 0.5 + Math.random() * 0.8; // small
+          this.twinkleSpeed = 0.01 + Math.random() * 0.02;
+        } else if (sizeClass < 0.88) {
+          this.radius = 1.2 + Math.random() * 1.0; // medium
+          this.twinkleSpeed = 0.006 + Math.random() * 0.015;
+        } else {
+          this.radius = 2.0 + Math.random() * 1.2; // large, dramatic
+          this.twinkleSpeed = 0.002 + Math.random() * 0.006;
+        }
+        this.phase = Math.random() * TWO_PI;
+        this.minOpacity = 0.15 + Math.random() * 0.2;
+        this.maxOpacity = 0.7 + Math.random() * 0.3;
+        // Subtle color variations
+        const hue = 200 + Math.random() * 60; // blue to purple range
+        const sat = 10 + Math.random() * 40;
+        const light = 85 + Math.random() * 15;
+        this.color = `hsl(${hue}, ${sat}%, ${light}%)`;
+      }
+      update(time) {
+        this.opacity = this.minOpacity + (this.maxOpacity - this.minOpacity) * (0.5 + 0.5 * Math.sin(time * this.twinkleSpeed + this.phase));
+      }
+      draw(ctx) {
+        ctx.save();
+        ctx.globalAlpha = this.opacity;
+        ctx.fillStyle = this.color;
+        ctx.beginPath();
+        ctx.arc(this.x, this.y, this.radius, 0, TWO_PI);
+        ctx.fill();
+        // Glow for larger stars
+        if (this.radius > 1.5) {
+          ctx.globalAlpha = this.opacity * 0.25;
+          ctx.shadowColor = this.color;
+          ctx.shadowBlur = 12;
+          ctx.beginPath();
+          ctx.arc(this.x, this.y, this.radius * 1.5, 0, TWO_PI);
+          ctx.fill();
+        }
+        ctx.restore();
+      }
+    }
+
+    const NUM_STARS = 120;
+    let stars = [];
+    for (let i = 0; i < NUM_STARS; i++) stars.push(new Star());
+
+    // --- Birds ---
+    class Bird {
+      constructor() {
+        this.reset(true);
+      }
+      reset(initial) {
+        this.direction = Math.random() < 0.5 ? 1 : -1;
+        this.x = this.direction === 1 ? -40 - Math.random() * 100 : skyCanvas.width + 40 + Math.random() * 100;
+        this.y = 40 + Math.random() * (skyCanvas.height * 0.35);
+        this.speed = 0.4 + Math.random() * 0.6;
+        this.wingPhase = Math.random() * TWO_PI;
+        this.wingSpeed = 0.04 + Math.random() * 0.03;
+        this.size = 4 + Math.random() * 5;
+        this.yDrift = Math.random() * TWO_PI;
+        this.yDriftAmp = 8 + Math.random() * 15;
+        this.yDriftSpeed = 0.003 + Math.random() * 0.004;
+        if (initial) {
+          this.x = Math.random() * skyCanvas.width;
+        }
+      }
+      update(time) {
+        this.x += this.speed * this.direction;
+        this.yOffset = Math.sin(time * this.yDriftSpeed + this.yDrift) * this.yDriftAmp;
+        this.wingPhase += this.wingSpeed;
+        // Reset when off screen
+        if ((this.direction === 1 && this.x > skyCanvas.width + 60) ||
+          (this.direction === -1 && this.x < -60)) {
+          this.reset(false);
+        }
+      }
+      draw(ctx) {
+        const drawY = this.y + this.yOffset;
+        const wingAngle = Math.sin(this.wingPhase) * 0.65;
+        ctx.save();
+        ctx.translate(this.x, drawY);
+        ctx.scale(this.direction, 1);
+        ctx.strokeStyle = 'rgba(15, 15, 30, 0.85)';
+        ctx.lineWidth = 1.5;
+        ctx.lineCap = 'round';
+        // Left wing
+        ctx.beginPath();
+        ctx.moveTo(0, 0);
+        ctx.quadraticCurveTo(-this.size * 0.5, -this.size * wingAngle, -this.size, -this.size * wingAngle * 0.5);
+        ctx.stroke();
+        // Right wing
+        ctx.beginPath();
+        ctx.moveTo(0, 0);
+        ctx.quadraticCurveTo(this.size * 0.5, -this.size * wingAngle, this.size, -this.size * wingAngle * 0.5);
+        ctx.stroke();
+        ctx.restore();
+      }
+    }
+
+    const NUM_BIRDS = 6;
+    let birds = [];
+    for (let i = 0; i < NUM_BIRDS; i++) birds.push(new Bird());
+
+    // Sky animation loop
+    let skyTime = 0;
+    function animateSky() {
+      skyCtx.clearRect(0, 0, skyCanvas.width, skyCanvas.height);
+      skyTime++;
+      for (const star of stars) {
+        star.update(skyTime);
+        star.draw(skyCtx);
+      }
+      for (const bird of birds) {
+        bird.update(skyTime);
+        bird.draw(skyCtx);
+      }
+      requestAnimationFrame(animateSky);
+    }
+    animateSky();
+
+
+    // ─── LANYARD CANVAS (Rope Physics + Card) ─────────────────
+    const lanyardCanvas = document.getElementById('lanyardCanvas');
+    const lCtx = lanyardCanvas.getContext('2d');
+
+    function resizeLanyard() {
+      lanyardCanvas.width = window.innerWidth;
+      lanyardCanvas.height = window.innerHeight;
+    }
+    resizeLanyard();
+
+    window.addEventListener('resize', () => {
+      resizeSky();
+      resizeLanyard();
+      // Re-scatter stars
+      for (const star of stars) star.reset();
+    });
+
+    // Rope simulation (Verlet integration)
+    const NUM_SEGMENTS = 18;
+    const SEG_LENGTH = 22;
+    const GRAVITY = 0.45;
+    const DAMPING = 0.985;
+    const ITERATIONS = 12;
+
+    class RopePoint {
+      constructor(x, y, pinned) {
+        this.x = x;
+        this.y = y;
+        this.oldX = x;
+        this.oldY = y;
+        this.pinned = pinned;
+      }
+    }
+
+    // Anchor at top-center-ish
+    const anchorX = window.innerWidth * 0.78;
+    const anchorY = -5;
+    let ropePoints = [];
+    for (let i = 0; i <= NUM_SEGMENTS; i++) {
+      ropePoints.push(new RopePoint(anchorX, anchorY + i * SEG_LENGTH, i === 0));
+    }
+
+    // Drag state
+    let isDragging = false;
+    let dragIndex = -1;
+
+    function getMousePos(e) {
+      const rect = lanyardCanvas.getBoundingClientRect();
+      return {
+        x: (e.clientX - rect.left) * (lanyardCanvas.width / rect.width),
+        y: (e.clientY - rect.top) * (lanyardCanvas.height / rect.height)
+      };
+    }
+
+    lanyardCanvas.addEventListener('mousedown', (e) => {
+      const pos = getMousePos(e);
+      // Find closest non-pinned point
+      let minDist = 80;
+      let closest = -1;
+      for (let i = 1; i < ropePoints.length; i++) {
+        const dx = pos.x - ropePoints[i].x;
+        const dy = pos.y - ropePoints[i].y;
+        const dist = Math.sqrt(dx * dx + dy * dy);
+        if (dist < minDist) {
+          minDist = dist;
+          closest = i;
+        }
+      }
+      if (closest !== -1) {
+        isDragging = true;
+        dragIndex = closest;
+        lanyardCanvas.style.cursor = 'grabbing';
+      }
+    });
+
+    lanyardCanvas.addEventListener('mousemove', (e) => {
+      if (!isDragging) return;
+      const pos = getMousePos(e);
+      ropePoints[dragIndex].x = pos.x;
+      ropePoints[dragIndex].y = pos.y;
+      ropePoints[dragIndex].oldX = pos.x;
+      ropePoints[dragIndex].oldY = pos.y;
+    });
+
+    lanyardCanvas.addEventListener('mouseup', () => {
+      isDragging = false;
+      dragIndex = -1;
+      lanyardCanvas.style.cursor = 'grab';
+    });
+
+    lanyardCanvas.addEventListener('mouseleave', () => {
+      isDragging = false;
+      dragIndex = -1;
+      lanyardCanvas.style.cursor = 'grab';
+    });
+
+    // Touch support
+    lanyardCanvas.addEventListener('touchstart', (e) => {
+      e.preventDefault();
+      const touch = e.touches[0];
+      const mouseEvent = new MouseEvent('mousedown', { clientX: touch.clientX, clientY: touch.clientY });
+      lanyardCanvas.dispatchEvent(mouseEvent);
+    }, { passive: false });
+
+    lanyardCanvas.addEventListener('touchmove', (e) => {
+      e.preventDefault();
+      const touch = e.touches[0];
+      const mouseEvent = new MouseEvent('mousemove', { clientX: touch.clientX, clientY: touch.clientY });
+      lanyardCanvas.dispatchEvent(mouseEvent);
+    }, { passive: false });
+
+    lanyardCanvas.addEventListener('touchend', () => {
+      lanyardCanvas.dispatchEvent(new MouseEvent('mouseup'));
+    });
+
+    // Load card photo
+    const cardPhoto = new Image();
+    cardPhoto.crossOrigin = 'anonymous';
+    cardPhoto.src = 'https://i.ibb.co/3Y1PCCCL/Whats-App-Image-2026-06-13-at-00-24-48.jpg';
+
+    // Physics update
+    function updateRope() {
+      // Verlet integration
+      for (let i = 0; i < ropePoints.length; i++) {
+        const p = ropePoints[i];
+        if (p.pinned || (isDragging && i === dragIndex)) continue;
+        const vx = (p.x - p.oldX) * DAMPING;
+        const vy = (p.y - p.oldY) * DAMPING;
+        p.oldX = p.x;
+        p.oldY = p.y;
+        p.x += vx;
+        p.y += vy + GRAVITY;
+      }
+
+      // Constraints
+      for (let iter = 0; iter < ITERATIONS; iter++) {
+        for (let i = 0; i < ropePoints.length - 1; i++) {
+          const a = ropePoints[i];
+          const b = ropePoints[i + 1];
+          const dx = b.x - a.x;
+          const dy = b.y - a.y;
+          const dist = Math.sqrt(dx * dx + dy * dy);
+          if (dist === 0) continue;
+          const diff = (dist - SEG_LENGTH) / dist;
+          const offsetX = dx * diff * 0.5;
+          const offsetY = dy * diff * 0.5;
+          if (!a.pinned && !(isDragging && i === dragIndex)) {
+            a.x += offsetX;
+            a.y += offsetY;
+          }
+          if (!b.pinned && !(isDragging && (i + 1) === dragIndex)) {
+            b.x -= offsetX;
+            b.y -= offsetY;
+          }
+        }
+      }
+    }
+
+    // Draw lanyard
+    function drawLanyard() {
+      const ctx = lCtx;
+      ctx.clearRect(0, 0, lanyardCanvas.width, lanyardCanvas.height);
+
+      updateRope();
+
+      // --- Draw the strap/ribbon ---
+      const strapWidth = 14;
+
+      // Draw strap shadow
+      ctx.save();
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+      ctx.lineWidth = strapWidth + 4;
+      ctx.strokeStyle = 'rgba(0,0,0,0.2)';
+      ctx.beginPath();
+      ctx.moveTo(ropePoints[0].x + 2, ropePoints[0].y + 2);
+      for (let i = 1; i < ropePoints.length; i++) {
+        ctx.lineTo(ropePoints[i].x + 2, ropePoints[i].y + 2);
+      }
+      ctx.stroke();
+      ctx.restore();
+
+      // Draw strap body with gradient pattern
+      ctx.save();
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+      ctx.lineWidth = strapWidth;
+
+      // Create strap gradient
+      const topP = ropePoints[0];
+      const botP = ropePoints[ropePoints.length - 1];
+      const strapGrad = ctx.createLinearGradient(topP.x, topP.y, botP.x, botP.y);
+      strapGrad.addColorStop(0, '#1a237e');
+      strapGrad.addColorStop(0.3, '#283593');
+      strapGrad.addColorStop(0.5, '#1a237e');
+      strapGrad.addColorStop(0.7, '#283593');
+      strapGrad.addColorStop(1, '#1a237e');
+      ctx.strokeStyle = strapGrad;
+
+      ctx.beginPath();
+      ctx.moveTo(ropePoints[0].x, ropePoints[0].y);
+      for (let i = 1; i < ropePoints.length; i++) {
+        const xc = (ropePoints[i].x + ropePoints[i - 1].x) / 2;
+        const yc = (ropePoints[i].y + ropePoints[i - 1].y) / 2;
+        ctx.quadraticCurveTo(ropePoints[i - 1].x, ropePoints[i - 1].y, xc, yc);
+      }
+      ctx.lineTo(ropePoints[ropePoints.length - 1].x, ropePoints[ropePoints.length - 1].y);
+      ctx.stroke();
+      ctx.restore();
+
+      // Strap edge highlight
+      ctx.save();
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+      ctx.lineWidth = strapWidth - 4;
+      const edgeGrad = ctx.createLinearGradient(topP.x, topP.y, botP.x, botP.y);
+      edgeGrad.addColorStop(0, 'rgba(100, 120, 220, 0.3)');
+      edgeGrad.addColorStop(0.5, 'rgba(100, 120, 220, 0.15)');
+      edgeGrad.addColorStop(1, 'rgba(100, 120, 220, 0.3)');
+      ctx.strokeStyle = edgeGrad;
+      ctx.beginPath();
+      ctx.moveTo(ropePoints[0].x, ropePoints[0].y);
+      for (let i = 1; i < ropePoints.length; i++) {
+        const xc = (ropePoints[i].x + ropePoints[i - 1].x) / 2;
+        const yc = (ropePoints[i].y + ropePoints[i - 1].y) / 2;
+        ctx.quadraticCurveTo(ropePoints[i - 1].x, ropePoints[i - 1].y, xc, yc);
+      }
+      ctx.lineTo(ropePoints[ropePoints.length - 1].x, ropePoints[ropePoints.length - 1].y);
+      ctx.stroke();
+      ctx.restore();
+
+      // --- Metal clip ---
+      const lastP = ropePoints[ropePoints.length - 1];
+      const prevP = ropePoints[ropePoints.length - 2];
+      const angle = Math.atan2(lastP.y - prevP.y, lastP.x - prevP.x);
+
+      ctx.save();
+      ctx.translate(lastP.x, lastP.y);
+      ctx.rotate(angle - PI / 2);
+
+      // Clip body
+      const clipW = 26;
+      const clipH = 18;
+      const clipGrad = ctx.createLinearGradient(-clipW / 2, -clipH / 2, clipW / 2, clipH / 2);
+      clipGrad.addColorStop(0, '#c0c0c0');
+      clipGrad.addColorStop(0.3, '#e8e8e8');
+      clipGrad.addColorStop(0.5, '#f5f5f5');
+      clipGrad.addColorStop(0.7, '#d0d0d0');
+      clipGrad.addColorStop(1, '#a0a0a0');
+      ctx.fillStyle = clipGrad;
+      roundRect(ctx, -clipW / 2, -4, clipW, clipH, 3);
+      ctx.fill();
+      ctx.strokeStyle = '#888';
+      ctx.lineWidth = 1;
+      roundRect(ctx, -clipW / 2, -4, clipW, clipH, 3);
+      ctx.stroke();
+
+      // Clip ring
+      ctx.beginPath();
+      ctx.arc(0, -2, 5, 0, TWO_PI);
+      ctx.strokeStyle = '#999';
+      ctx.lineWidth = 2;
+      ctx.stroke();
+
+      // --- ID Card ---
+      const cardW = 160;
+      const cardH = 240;
+      const cardX = -cardW / 2;
+      const cardY = clipH - 2;
+      const cardR = 12;
+
+      // Card shadow
+      ctx.shadowColor = 'rgba(0, 0, 0, 0.45)';
+      ctx.shadowBlur = 20;
+      ctx.shadowOffsetX = 4;
+      ctx.shadowOffsetY = 6;
+
+      // Card background
+      const cardBg = ctx.createLinearGradient(cardX, cardY, cardX + cardW, cardY + cardH);
+      cardBg.addColorStop(0, '#ffffff');
+      cardBg.addColorStop(0.5, '#fafafa');
+      cardBg.addColorStop(1, '#f0f0f0');
+      ctx.fillStyle = cardBg;
+      roundRect(ctx, cardX, cardY, cardW, cardH, cardR);
+      ctx.fill();
+
+      // Reset shadow
+      ctx.shadowColor = 'transparent';
+      ctx.shadowBlur = 0;
+      ctx.shadowOffsetX = 0;
+      ctx.shadowOffsetY = 0;
+
+      // Card border with gold accent
+      const borderGrad = ctx.createLinearGradient(cardX, cardY, cardX + cardW, cardY + cardH);
+      borderGrad.addColorStop(0, '#d4a843');
+      borderGrad.addColorStop(0.5, '#f0d78c');
+      borderGrad.addColorStop(1, '#c49a3c');
+      ctx.strokeStyle = borderGrad;
+      ctx.lineWidth = 2;
+      roundRect(ctx, cardX, cardY, cardW, cardH, cardR);
+      ctx.stroke();
+
+      // --- Full Photo Rectangle (fills the card frame) ---
+      const photoPad = 8;
+      const photoX = cardX + photoPad;
+      const photoY = cardY + photoPad;
+      const photoW = cardW - photoPad * 2;
+      const photoH = cardH - photoPad * 2 - 50; // leave space for name at bottom
+      const photoR = 8;
+
+      // Photo background (full rectangle)
+      ctx.save();
+      roundRect(ctx, photoX, photoY, photoW, photoH, photoR);
+      ctx.clip();
+
+      // Draw photo if loaded, otherwise placeholder gradient
+      if (cardPhoto && cardPhoto.complete && cardPhoto.naturalWidth > 0) {
+        // Cover-fit the image into the rectangle
+        const imgW = cardPhoto.naturalWidth;
+        const imgH = cardPhoto.naturalHeight;
+        const imgAspect = imgW / imgH;
+        const frameAspect = photoW / photoH;
+        let sx, sy, sw, sh;
+        if (imgAspect > frameAspect) {
+          sh = imgH;
+          sw = imgH * frameAspect;
+          sx = (imgW - sw) / 2;
+          sy = 0;
+        } else {
+          sw = imgW;
+          sh = imgW / frameAspect;
+          sx = 0;
+          sy = (imgH - sh) / 2;
+        }
+        ctx.drawImage(cardPhoto, sx, sy, sw, sh, photoX, photoY, photoW, photoH);
+      } else {
+        // Placeholder gradient
+        const photoBg = ctx.createLinearGradient(photoX, photoY, photoX + photoW, photoY + photoH);
+        photoBg.addColorStop(0, '#e8d5f0');
+        photoBg.addColorStop(0.5, '#d4b8e8');
+        photoBg.addColorStop(1, '#c9a6d8');
+        ctx.fillStyle = photoBg;
+        ctx.fillRect(photoX, photoY, photoW, photoH);
+
+        // Placeholder initial
+        ctx.fillStyle = '#7b4f8a';
+        ctx.font = 'bold 48px "Playfair Display", serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText('F', photoX + photoW / 2, photoY + photoH / 2);
+      }
+      ctx.restore();
+
+      // Photo border (gold)
+      const photoRingGrad = ctx.createLinearGradient(photoX, photoY, photoX + photoW, photoY + photoH);
+      photoRingGrad.addColorStop(0, '#d4a843');
+      photoRingGrad.addColorStop(0.5, '#f5e1a4');
+      photoRingGrad.addColorStop(1, '#c49a3c');
+      ctx.strokeStyle = photoRingGrad;
+      ctx.lineWidth = 2.5;
+      roundRect(ctx, photoX, photoY, photoW, photoH, photoR);
+      ctx.stroke();
+
+      // --- Name area below photo ---
+      const nameY = photoY + photoH + 14;
+
+      // Decorative stars
+      ctx.fillStyle = '#d4a843';
+      ctx.font = '9px sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('✦  ·  ✦  ·  ✦', 0, nameY);
+
+      // Name
+      ctx.fillStyle = '#2c2c2c';
+      ctx.font = '600 18px "Playfair Display", serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText('Fatimah', 0, nameY + 16);
+
+      // "My Beloved" subtitle
+      ctx.fillStyle = '#8a6a9e';
+      ctx.font = 'italic 11px "Playfair Display", serif';
+      ctx.fillText('My Beloved 💕', 0, nameY + 32);
+
+      ctx.restore();
+
+      requestAnimationFrame(drawLanyard);
+    }
+
+    // Utility: rounded rectangle
+    function roundRect(ctx, x, y, w, h, r) {
+      ctx.beginPath();
+      ctx.moveTo(x + r, y);
+      ctx.lineTo(x + w - r, y);
+      ctx.arcTo(x + w, y, x + w, y + r, r);
+      ctx.lineTo(x + w, y + h - r);
+      ctx.arcTo(x + w, y + h, x + w - r, y + h, r);
+      ctx.lineTo(x + r, y + h);
+      ctx.arcTo(x, y + h, x, y + h - r, r);
+      ctx.lineTo(x, y + r);
+      ctx.arcTo(x, y, x + r, y, r);
+      ctx.closePath();
+    }
+
+    drawLanyard();
+  </script>
+</body>
+
+</html>
